@@ -110,11 +110,9 @@ There are no automated tests. The main flow was checked with a browser automatio
 - **Phone and ID numbers are stored as integers**, which drops leading zeros.
 - **Repeated code.** Connection settings appear in each page.
 
-## What I learned
+## Technical review
 
-<!-- CONFIRM: drafted from the code, not from your own words. Rewrite in your voice before publishing. -->
-
-Password hashing and session guards protect the front door, but every query behind it needs the same care. The two styles sit side by side here: the prepared statements in `login.php` handle any input, while the concatenated queries in `create.php` break on an apostrophe. Next time I would start with one shared database module, use prepared statements throughout and check ownership in every query.
+Password hashing and session guards protect the front door, but every query behind it needs the same care. The two styles sit side by side here: the prepared statements in `login.php` handle any input, while the concatenated queries in `create.php` break on an apostrophe. A shared database module with prepared statements throughout, plus an ownership check in every query, would close the gap.
 
 ## Next steps
 
